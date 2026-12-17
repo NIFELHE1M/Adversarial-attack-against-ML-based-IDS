@@ -1,0 +1,79 @@
+{
+  "dataset": "UNSW-NB15",
+  "model": "MLP 128-64-32, adversarially fine-tuned from clean baseline",
+  "method": "clean train split plus cached CAPGD valid changed train-only rows",
+  "scope": "official test partition was not used for training or model selection",
+  "device": "cuda",
+  "gpu_name": "Quadro T2000",
+  "initial_checkpoint": "artifacts/models/unsw_nb15_mlp_baseline.pt",
+  "selected_checkpoint": "artifacts/models/unsw_nb15_mlp_adversarial.pt",
+  "clean_train_rows": 140272,
+  "valid_adversarial_rows": 1051,
+  "adversarial_repeat": 4,
+  "adversarial_train_row_indices_sha256": "1424935fc512f7286386fa023e691dd5a052ac2b1f7cf8219cb0b5b76be5419c",
+  "augmented_training_rows_per_epoch": 144476,
+  "batch_size": 512,
+  "learning_rate": 0.0001,
+  "epochs_completed": 6,
+  "best_epoch": 3,
+  "training_seconds": 84.09448049999992,
+  "selection_metric": "clean validation attack F1 at 0.5; early stopping",
+  "threshold_selection": "highest validation threshold retaining configured minimum attack recall",
+  "minimum_validation_recall": 0.95,
+  "selected_threshold": 0.4341079592704773,
+  "validation_metrics_at_selected_threshold": {
+    "threshold": 0.4341079592704773,
+    "accuracy": 0.9400610225555334,
+    "attack_precision": 0.9614585541657833,
+    "attack_recall": 0.9500188529054422,
+    "attack_f1": 0.9557044716989084,
+    "false_positive_rate": 0.08116071428571428,
+    "roc_auc": 0.9889656001807484,
+    "confusion_matrix": {
+      "tn": 10291,
+      "fp": 909,
+      "fn": 1193,
+      "tp": 22676
+    }
+  },
+  "epoch_history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 0.1375756631971343,
+      "validation_attack_recall_at_0_5": 0.9291549708827349,
+      "validation_attack_f1_at_0_5": 0.9497055989722728
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.13263431295573888,
+      "validation_attack_recall_at_0_5": 0.9267669361933889,
+      "validation_attack_f1_at_0_5": 0.9488900804289544
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.13111908819326654,
+      "validation_attack_recall_at_0_5": 0.9330093426620303,
+      "validation_attack_f1_at_0_5": 0.9510794132091991
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.13037333293980666,
+      "validation_attack_recall_at_0_5": 0.9304956219364029,
+      "validation_attack_f1_at_0_5": 0.9504247170336136
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 0.12968964156894516,
+      "validation_attack_recall_at_0_5": 0.9260966106665549,
+      "validation_attack_f1_at_0_5": 0.9490790434073247
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 0.12886000343947887,
+      "validation_attack_recall_at_0_5": 0.9286103313921823,
+      "validation_attack_f1_at_0_5": 0.95002357378595
+    }
+  ],
+  "test_metrics": null,
+  "test_metrics_note": "Reserved for the final independent evaluation after this checkpoint is frozen."
+}

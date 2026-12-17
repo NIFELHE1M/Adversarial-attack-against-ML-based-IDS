@@ -1,0 +1,92 @@
+{
+  "dataset": "UNSW-NB15",
+  "task": "binary classification; label 0=normal, 1=attack",
+  "source_files": {
+    "train": "data/raw/unsw_nb15/Training and Testing Sets/UNSW_NB15_training-set.csv",
+    "test": "data/raw/unsw_nb15/Training and Testing Sets/UNSW_NB15_testing-set.csv"
+  },
+  "target_column": "label",
+  "dropped_columns": [
+    "id",
+    "attack_cat"
+  ],
+  "categorical_columns": [
+    "proto",
+    "service",
+    "state"
+  ],
+  "numeric_columns": [
+    "dur",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes",
+    "rate",
+    "sttl",
+    "dttl",
+    "sload",
+    "dload",
+    "sloss",
+    "dloss",
+    "sinpkt",
+    "dinpkt",
+    "sjit",
+    "djit",
+    "swin",
+    "stcpb",
+    "dtcpb",
+    "dwin",
+    "tcprtt",
+    "synack",
+    "ackdat",
+    "smean",
+    "dmean",
+    "trans_depth",
+    "response_body_len",
+    "ct_srv_src",
+    "ct_state_ttl",
+    "ct_dst_ltm",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "is_ftp_login",
+    "ct_ftp_cmd",
+    "ct_flw_http_mthd",
+    "ct_src_ltm",
+    "ct_srv_dst",
+    "is_sm_ips_ports"
+  ],
+  "feature_count_after_encoding": 192,
+  "split_sizes": {
+    "train": 140272,
+    "validation": 35069,
+    "test": 82332
+  },
+  "class_counts": {
+    "train": {
+      "0": 44800,
+      "1": 95472
+    },
+    "validation": {
+      "0": 11200,
+      "1": 23869
+    },
+    "test": {
+      "0": 37000,
+      "1": 45332
+    }
+  },
+  "test_categories_unseen_during_fit": {
+    "proto": {},
+    "service": {},
+    "state": {
+      "ACC": 4,
+      "CLO": 1
+    }
+  },
+  "preprocessing": "StandardScaler numeric + one-hot categorical; fitted on train split only; unknown categories ignored",
+  "validation_fraction": 0.2,
+  "random_state": 42,
+  "arrays_file": "data/processed/unsw_nb15_binary.npz",
+  "preprocessor_file": "artifacts/models/unsw_nb15_preprocessor.joblib"
+}

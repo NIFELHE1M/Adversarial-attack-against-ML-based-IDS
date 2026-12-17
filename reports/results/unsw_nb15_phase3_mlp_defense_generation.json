@@ -1,0 +1,31 @@
+{
+  "dataset": "UNSW-NB15",
+  "model": "MLP clean baseline",
+  "attack": "CAPGD only (constrained Linf PGD)",
+  "scope": "offline tabular training augmentation; no PCAP, live network or official test rows",
+  "cohort_count": 3000,
+  "train_only_source_indices": true,
+  "eps": 0.15,
+  "steps": 10,
+  "batch_size": 256,
+  "valid_rows": 2591,
+  "changed_rows": 1460,
+  "usable_adversarial_rows": 1051,
+  "evasion_success_count": 1050,
+  "valid_rate": 0.8636666666666667,
+  "mean_changed_mutable_features": 2.4266666666666667,
+  "relation_pass_counts": {
+    "tcprtt_equals_synack_plus_ackdat": 3000,
+    "smean_matches_sbytes_over_spkts_with_rounding": 3000,
+    "dmean_matches_dbytes_over_dpkts_with_rounding": 3000
+  },
+  "artifacts": {
+    "augmentation_npz": "artifacts/runs/unsw_nb15_phase3_mlp_defense_train_adv.npz",
+    "decoded_rows_preview": "artifacts/runs/unsw_nb15_phase3_mlp_defense_train_adv_preview.csv"
+  },
+  "note": "Only valid, changed rows are used by fine-tuning; unsuccessful adversarial examples remain useful as detected hard positives. Aggregate L-infinity over all candidates may exceed eps because invalid candidates are rejected.",
+  "valid_evasion_rate_on_usable_rows": 0.9990485252140818,
+  "raw_evasion_rate_including_rejected_candidates": 0.4846666666666667,
+  "max_scaled_linf_all_candidates_including_rejected": 0.18254314363002777,
+  "max_scaled_linf_usable_rows": 0.14988398551940918
+}

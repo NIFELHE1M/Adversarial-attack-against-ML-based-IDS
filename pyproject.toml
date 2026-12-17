@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ids-ia"
+version = "0.1.0"
+description = "Offline tabular IDS robustness study on UNSW-NB15"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "joblib>=1.4,<2",
+  "matplotlib>=3.9,<4",
+  "numpy>=2.0,<3",
+  "pandas>=2.2,<3",
+  "scikit-learn>=1.5,<2",
+]
+
+[project.optional-dependencies]
+deep-learning = ["torch>=2.6"]
+adversarial = ["adversarial-robustness-toolbox>=1.20,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

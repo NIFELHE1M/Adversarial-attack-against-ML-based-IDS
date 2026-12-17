@@ -1,0 +1,106 @@
+{
+  "dataset": "UNSW-NB15",
+  "model": "MLP 128-64-32, ReLU, dropout=0.2, AdamW",
+  "device": "cuda",
+  "gpu_name": "Quadro T2000",
+  "input_dim": 192,
+  "best_epoch": 4,
+  "epochs_completed": 9,
+  "class_weights": [
+    1.5655356645584106,
+    0.7346237897872925
+  ],
+  "training_seconds": 104.05129430000034,
+  "validation_selection_metric": "attack F1 at threshold 0.5",
+  "threshold_selection": "highest threshold that retains the configured minimum attack recall on validation",
+  "minimum_validation_recall": 0.95,
+  "selected_threshold": 0.477232962846756,
+  "validation_metrics_at_selected_threshold": {
+    "threshold": 0.477232962846756,
+    "accuracy": 0.939918446491203,
+    "attack_precision": 0.9612156663275687,
+    "attack_recall": 0.9500607482508693,
+    "attack_f1": 0.9556056551695076,
+    "false_positive_rate": 0.08169642857142857,
+    "roc_auc": 0.9887523453912127,
+    "confusion_matrix": {
+      "tn": 10285,
+      "fp": 915,
+      "fn": 1192,
+      "tp": 22677
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.477232962846756,
+    "accuracy": 0.8631759218772773,
+    "attack_precision": 0.8251847043775414,
+    "attack_recall": 0.953498632312715,
+    "attack_f1": 0.8847133953516932,
+    "false_positive_rate": 0.2474864864864865,
+    "roc_auc": 0.9708152903742001,
+    "confusion_matrix": {
+      "tn": 27843,
+      "fp": 9157,
+      "fn": 2108,
+      "tp": 43224
+    }
+  },
+  "epoch_history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 0.2196454845255833,
+      "validation_attack_recall": 0.9163768905274624,
+      "validation_attack_f1": 0.9426188885776465
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.14261793915033205,
+      "validation_attack_recall": 0.9408018769114751,
+      "validation_attack_f1": 0.9520700400652916
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.13798797880656855,
+      "validation_attack_recall": 0.9316267962629352,
+      "validation_attack_f1": 0.9494876174210077
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.13442980974242966,
+      "validation_attack_recall": 0.9446562486907705,
+      "validation_attack_f1": 0.95433190840987
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 0.13290550261039044,
+      "validation_attack_recall": 0.92442079684947,
+      "validation_attack_f1": 0.94874661392269
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 0.13110996511339584,
+      "validation_attack_recall": 0.9221165528509783,
+      "validation_attack_f1": 0.9466055953379352
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 0.1299298081644329,
+      "validation_attack_recall": 0.9211948552515815,
+      "validation_attack_f1": 0.9477586206896552
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 0.12863041234965525,
+      "validation_attack_recall": 0.9296158196824332,
+      "validation_attack_f1": 0.9508077302138236
+    },
+    {
+      "epoch": 9.0,
+      "train_loss": 0.12813580189305182,
+      "validation_attack_recall": 0.9242532154677615,
+      "validation_attack_f1": 0.9495749488862585
+    }
+  ],
+  "model_file": "artifacts/models/unsw_nb15_mlp_baseline.pt",
+  "data_file": "data/processed/unsw_nb15_binary.npz"
+}

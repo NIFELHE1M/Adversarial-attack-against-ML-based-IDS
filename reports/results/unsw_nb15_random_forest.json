@@ -1,0 +1,48 @@
+{
+  "dataset": "UNSW-NB15",
+  "model": "RandomForestClassifier",
+  "parameters": {
+    "n_estimators": 100,
+    "class_weight": "balanced_subsample",
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "n_jobs": 6,
+    "seed": 42,
+    "minimum_validation_recall": 0.95
+  },
+  "input_dim": 192,
+  "training_seconds": 7.089896999999837,
+  "validation_metrics": {
+    "threshold": 0.67,
+    "accuracy": 0.9536057486669138,
+    "attack_precision": 0.9795601552393273,
+    "attack_recall": 0.9516946667225271,
+    "attack_f1": 0.9654263796510764,
+    "false_positive_rate": 0.04232142857142857,
+    "roc_auc": 0.9935597857801212,
+    "confusion_matrix": {
+      "tn": 10726,
+      "fp": 474,
+      "fn": 1153,
+      "tp": 22716
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.67,
+    "accuracy": 0.9054681047466355,
+    "attack_precision": 0.8790454462861642,
+    "attack_recall": 0.9604694255713403,
+    "attack_f1": 0.9179553672137715,
+    "false_positive_rate": 0.1619189189189189,
+    "roc_auc": 0.9794710210077721,
+    "confusion_matrix": {
+      "tn": 31009,
+      "fp": 5991,
+      "fn": 1792,
+      "tp": 43540
+    }
+  },
+  "threshold_selection": "highest threshold that retains the configured minimum attack recall on validation",
+  "model_file": "artifacts/models/unsw_nb15_random_forest.joblib",
+  "data_file": "data/processed/unsw_nb15_binary.npz"
+}

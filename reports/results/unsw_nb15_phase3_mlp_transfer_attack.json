@@ -1,0 +1,70 @@
+{
+  "dataset": "UNSW-NB15",
+  "model": "MLP adversarially fine-tuned",
+  "attack": "transfer of saved valid CAA variants generated against the Phase 1 baseline",
+  "source_phase2_cohort_size": 13558,
+  "baseline_valid_evasions": 5049,
+  "detected_by_defended": 4893,
+  "still_evaded_by_defended": 156,
+  "transfer_robust_recall": 0.9691027926322044,
+  "transfer_evasion_rate": 0.030897207367795602,
+  "baseline_threshold": 0.477232962846756,
+  "defended_threshold": 0.4341079592704773,
+  "metrics_by_attack_category": {
+    "Analysis": {
+      "count": 7,
+      "detected_by_defended": 5,
+      "transfer_evasions": 2,
+      "detection_rate": 0.7142857142857143
+    },
+    "Backdoor": {
+      "count": 32,
+      "detected_by_defended": 32,
+      "transfer_evasions": 0,
+      "detection_rate": 1.0
+    },
+    "DoS": {
+      "count": 228,
+      "detected_by_defended": 208,
+      "transfer_evasions": 20,
+      "detection_rate": 0.9122807017543859
+    },
+    "Exploits": {
+      "count": 1235,
+      "detected_by_defended": 1163,
+      "transfer_evasions": 72,
+      "detection_rate": 0.9417004048582996
+    },
+    "Fuzzers": {
+      "count": 1937,
+      "detected_by_defended": 1881,
+      "transfer_evasions": 56,
+      "detection_rate": 0.9710893133711925
+    },
+    "Generic": {
+      "count": 111,
+      "detected_by_defended": 109,
+      "transfer_evasions": 2,
+      "detection_rate": 0.9819819819819819
+    },
+    "Reconnaissance": {
+      "count": 1319,
+      "detected_by_defended": 1315,
+      "transfer_evasions": 4,
+      "detection_rate": 0.9969673995451099
+    },
+    "Shellcode": {
+      "count": 173,
+      "detected_by_defended": 173,
+      "transfer_evasions": 0,
+      "detection_rate": 1.0
+    },
+    "Worms": {
+      "count": 7,
+      "detected_by_defended": 7,
+      "transfer_evasions": 0,
+      "detection_rate": 1.0
+    }
+  },
+  "note": "Saved Phase 2 variants are replayed without generating new variants."
+}

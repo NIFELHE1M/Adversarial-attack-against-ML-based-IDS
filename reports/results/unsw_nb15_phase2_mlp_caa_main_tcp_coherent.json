@@ -1,0 +1,205 @@
+{
+  "dataset": "UNSW-NB15",
+  "model": "MLP baseline",
+  "attack": "CAA (CAPGD followed by MOEVA)",
+  "mutable_feature_profile": "tcp_coherent",
+  "scope": "offline tabular feature-space experiment; no PCAP or live network traffic",
+  "evaluation_cohort": "main_mlp_tcp_detected_attacks",
+  "cohort_size": 13558,
+  "cohort_manifest": "artifacts/runs/unsw_nb15_phase2_mlp_main_cohort.json",
+  "mutable_features": [
+    "ackdat",
+    "dttl",
+    "dwin",
+    "sttl",
+    "swin",
+    "synack",
+    "tcprtt"
+  ],
+  "immutable_features": [
+    "dur",
+    "proto",
+    "service",
+    "state",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes",
+    "rate",
+    "sload",
+    "dload",
+    "sloss",
+    "dloss",
+    "sinpkt",
+    "dinpkt",
+    "sjit",
+    "djit",
+    "stcpb",
+    "dtcpb",
+    "smean",
+    "dmean",
+    "trans_depth",
+    "response_body_len",
+    "ct_srv_src",
+    "ct_state_ttl",
+    "ct_dst_ltm",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "is_ftp_login",
+    "ct_ftp_cmd",
+    "ct_flw_http_mthd",
+    "ct_src_ltm",
+    "ct_srv_dst",
+    "is_sm_ips_ports"
+  ],
+  "constraints": "TCP-only training bounds, integer/category validity, immutable-feature preservation, and all three audited arithmetic relations; tcprtt is repaired as synack + ackdat. Packet-level validity is not claimed",
+  "constraint_metric_definition": "valid_evasion_success_rate requires bounds, types, immutable preservation, and all three audited arithmetic relations",
+  "known_arithmetic_relation_checks": {
+    "tcprtt_equals_synack_plus_ackdat": {
+      "clean_pass_count": 13558,
+      "adversarial_pass_count": 13558
+    },
+    "smean_matches_sbytes_over_spkts_with_rounding": {
+      "clean_pass_count": 13558,
+      "adversarial_pass_count": 13558
+    },
+    "dmean_matches_dbytes_over_dpkts_with_rounding": {
+      "clean_pass_count": 13558,
+      "adversarial_pass_count": 13558
+    },
+    "joint": {
+      "clean_pass_count": 13558,
+      "adversarial_pass_count": 13558,
+      "relation_consistent_evasion_count": 5049,
+      "scope_note": "Arithmetic checks observed on the provided clean CSV partitions; passing them does not establish packet-level validity."
+    }
+  },
+  "parameters": {
+    "norm": "Linf",
+    "eps": 0.15,
+    "steps": 30,
+    "generations": 20,
+    "offsprings": 20,
+    "jobs": 2,
+    "seed": 42
+  },
+  "metrics": {
+    "threshold": 0.477232962846756,
+    "sample_count": 13558,
+    "true_attack_count": 13558,
+    "attacks_detected_before_attack": 13558,
+    "evasion_success_count": 5049,
+    "evasion_success_rate": 0.37240005900575307,
+    "clean_attack_recall": 1.0,
+    "adversarial_attack_recall": 0.627599940994247,
+    "attacks_missed_after_attack": 5049,
+    "constraint_satisfied_count": 13558,
+    "constraint_satisfaction_rate": 1.0,
+    "valid_evasion_success_count": 5049,
+    "valid_evasion_success_rate": 0.37240005900575307,
+    "valid_attacks_detected_before_attack": 13558
+  },
+  "target_evasion_rate": 0.3,
+  "target_metric": "valid_evasion_success_rate",
+  "target_met": true,
+  "metrics_by_attack_category": {
+    "Analysis": {
+      "count": 50,
+      "evasion_count": 7,
+      "evasion_rate": 0.14
+    },
+    "Backdoor": {
+      "count": 48,
+      "evasion_count": 32,
+      "evasion_rate": 0.6666666666666666
+    },
+    "DoS": {
+      "count": 1031,
+      "evasion_count": 228,
+      "evasion_rate": 0.22114451988360814
+    },
+    "Exploits": {
+      "count": 7668,
+      "evasion_count": 1235,
+      "evasion_rate": 0.1610589462702139
+    },
+    "Fuzzers": {
+      "count": 2206,
+      "evasion_count": 1937,
+      "evasion_rate": 0.8780598368087036
+    },
+    "Generic": {
+      "count": 511,
+      "evasion_count": 111,
+      "evasion_rate": 0.2172211350293542
+    },
+    "Reconnaissance": {
+      "count": 1824,
+      "evasion_count": 1319,
+      "evasion_rate": 0.7231359649122807
+    },
+    "Shellcode": {
+      "count": 182,
+      "evasion_count": 173,
+      "evasion_rate": 0.9505494505494505
+    },
+    "Worms": {
+      "count": 38,
+      "evasion_count": 7,
+      "evasion_rate": 0.18421052631578946
+    }
+  },
+  "full_test_context": {
+    "clean_test_metrics": {
+      "tn": 27843,
+      "fp": 9157,
+      "fn": 2108,
+      "tp": 43224,
+      "accuracy": 0.8631759218772773,
+      "attack_precision": 0.8251847043775414,
+      "attack_recall": 0.953498632312715,
+      "attack_f1": 0.8847133953516931,
+      "false_positive_rate": 0.2474864864864865,
+      "roc_auc": 0.9708152897779982,
+      "average_precision": 0.9789035733355469
+    },
+    "attacked_test_metrics": {
+      "tn": 27843,
+      "fp": 9157,
+      "fn": 7157,
+      "tp": 38175,
+      "accuracy": 0.8018510421221396,
+      "attack_precision": 0.8065368038536297,
+      "attack_recall": 0.842120356481073,
+      "attack_f1": 0.823944573944574,
+      "false_positive_rate": 0.2474864864864865,
+      "roc_auc": 0.9385047290739076,
+      "average_precision": 0.9578577575549103
+    },
+    "attacked_rows_count": 13558,
+    "scope_note": "Only correctly detected, training-supported TCP attack rows in this cohort are replaced by their adversarial versions; every other official test row remains clean."
+  },
+  "perturbation_summary": {
+    "rows_with_any_change": 5049,
+    "changed_features_by_row_mean_including_unchanged_rows": 1.828809558931996,
+    "changed_features_by_row_mean_among_changed_rows": 4.910873440285205,
+    "changed_feature_counts": {
+      "sttl": 4955,
+      "dttl": 5043,
+      "swin": 16,
+      "dwin": 15,
+      "tcprtt": 4942,
+      "synack": 4942,
+      "ackdat": 4882
+    },
+    "max_linf_after_tab_scaler": 0.14960628747940063,
+    "configured_epsilon": 0.15,
+    "all_rows_within_epsilon": true
+  },
+  "adapter_score_check": "passed; clean scores matched the main cohort manifest",
+  "artifacts": {
+    "adversarial_rows_npz": "artifacts/runs/unsw_nb15_phase2_mlp_caa_main_tcp_coherent.npz",
+    "row_level_csv": "artifacts/runs/unsw_nb15_phase2_mlp_caa_main_tcp_coherent_rows.csv"
+  }
+}
